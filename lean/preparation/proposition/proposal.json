@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a representation of length $j\\ge 2$ consists of integers",
+      "id": "representation-length",
+      "lean_fragment": "  let hasRep (m j : ℕ) : Prop :=\n    2 ≤ j ∧\n      ∃ a : Fin j → ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "integers $1\\le a_1<\\cdots<a_j=m$",
+      "id": "positive-and-distinct-arguments",
+      "lean_fragment": "      ∃ a : Fin j → ℕ,\n        StrictMono a ∧\n        (∀ i : Fin j, 1 ≤ a i) ∧\n        (∀ i : Fin j, i.val + 1 = j → a i = m) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\prod_{i=1}^{j} a_i! = y^2$ for some nonnegative integer $y$",
+      "id": "factorial-square",
+      "lean_fragment": "        (∃ y : ℕ, (Finset.univ.prod (fun i : Fin j => (a i).factorial)) = y ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F(m)$ be the least length of any such representation, with $F(m)=\\infty$ if none exists. Write $\\mathcal{D}_k=\\{m\\in\\mathbb{Z}:m\\ge 2,\\ F(m)=k\\}$.",
+      "id": "minimum-five",
+      "lean_fragment": "  let needsExactly (k m : ℕ) : Prop :=\n    2 ≤ m ∧ hasRep m k ∧\n      ∀ j : ℕ, 2 ≤ j → j < k → ¬ hasRep m j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real $X\\ge 1$, put $D_k(X)=\\#(\\mathcal{D}_k\\cap[1,X])$. This counts the positive integer endpoints up to and including $\\lfloor X\\rfloor$.",
+      "id": "inclusive-prefix",
+      "lean_fragment": "  let count (k n : ℕ) : ℕ :=\n    ((Finset.Icc 1 n).filter (needsExactly k)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_{5}(X)/X=L",
+      "id": "density-denominator",
+      "lean_fragment": "    Filter.Tendsto (fun n : ℕ => (count 5 n : ℝ) / (n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a real number $L$ such that $\\lim_{X\\to+\\infty} D_{5}(X)/X=L$?",
+      "id": "real-limit-existence",
+      "lean_fragment": "  exact ∃ L : ℝ,\n    Filter.Tendsto (fun n : ℕ => (count 5 n : ℝ) / (n : ℝ))\n      Filter.atTop (nhds L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a93d66fda6ecea47bcd8c01bbe44314339765923",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the five-factor existence question using the inclusive endpoint count and a real limit along all natural cutoffs.",
+      "credit": "Fedir Yudin posed the density question in Question 8.1. His Theorem 1.2 gives positive linear lower bounds for even and odd squarefree endpoints whose shortest representation uses five factorials.",
+      "motivation": "The linear growth bounds leave a precise question about the long-run share of positive integers whose shortest square-product representation uses five factorials.",
+      "statement": "Does there exist a real number $L$ such that $\\lim_{X\\to+\\infty} D_{5}(X)/X=L$?",
+      "title": "Yudin’s question on the existence of a natural density for endpoints requiring exactly five factorials"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题用包含截点的端点计数和完整自然数序列上的实极限表达五项密度存在性。",
+      "credit": "费迪尔·尤金在问题 8.1 提出密度问题，并在定理 1.2 中分别证明恰需五项的奇、偶平方自由端点具有正的线性计数下界。",
+      "motivation": "已知线性增长阶后，可以进一步问恰需五个阶乘的端点在全体正整数中的比例是否收敛。",
+      "statement": "是否存在实数 $L$，使得 $\\lim_{X\\to+\\infty} D_{5}(X)/X=L$？",
+      "title": "尤金关于恰需五个阶乘的端点是否有自然密度的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-004251-243C-YudinMinimumFiveFactorialsNaturalDensityExists",
+  "review_scope": {
+    "boundary_cases": "长度小于二及端点一被排除。闭区间计入合格的截点本身。零截点是 atTop 可以忽略的有限初值。",
+    "correspondence": {
+      "conclusion": "存在实数 L，使所有自然数截点的最少五项端点计数除以截点趋于 L。",
+      "correspondence": "对实截点 X 取 n=⌊X⌋，前缀计数相同，且两种比例之差小于 1/X。反向沿正整数截点限制实变量极限。",
+      "definitions": "§1 首段规定长度至少二、正整数自变量严格递增、末项为端点、阶乘乘积为平方，以及最短长度类与闭区间前缀计数。",
+      "hypotheses": "端点是至少为二的整数。每个表示取两两互异的正整数自变量并以端点结尾。平方根改取自然数等价。",
+      "reviewer": "site-review-kCP-00tXWQtq6gML5ddpQiqXjbbtII4d4KtIj4wyRrA",
+      "scope": "五项存在性是原句明确列出的分问。其余两项及第二句所问的极限值表达式均有各自的范围。",
+      "source_statement": "Fedir Yudin，arXiv:2610.01899v1，§8 Question 8.1 第一问的 k=5 分项，HTML #S8.Thmtheorem1.p1.1。"
+    },
+    "dependencies": "静态语义对照使用原版 §1 定义与 §8 问题 8.1、Mathlib 的标准有限集和滤子语义，以及实截点与整数截点的下整估计。",
+    "domains": "Lean 用自然数表达正整数序列及端点，正性由显式不等式保证。计数以自然数作截点，比率与极限在实数域。",
+    "nonvacuity": "定理 1.2 证明五项类中奇、偶平方自由端点各有正线性下界。线性上下界仍允许多个聚点。",
+    "preparer": "site-publication-a93d66fda6ecea47bcd8c01bbe44314339765923",
+    "reviewer": "site-review-kCP-00tXWQtq6gML5ddpQiqXjbbtII4d4KtIj4wyRrA",
+    "source_sha256": "a2d4beca185182b08056f3ee7c54ce14fcc689445a2433f8453030df6baee5ca",
+    "target_digest": "d78a7b3a309c519ecbba154718f938d584bcdb566640efd69bc4b68314b3df00"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fedir Yudin"
+    ],
+    "locator": "Question 8.1, first sentence, the case of five factors.",
+    "path": "README.md",
+    "prior_credit": "Yudin’s Theorem 1.2 proves positive lower bounds for squarefree endpoints requiring exactly five factorials, separately for even and odd endpoints.",
+    "revision": "a93d66fda6ecea47bcd8c01bbe44314339765923",
+    "sha256": "a2d4beca185182b08056f3ee7c54ce14fcc689445a2433f8453030df6baee5ca"
+  },
+  "source_digest": "a2d4beca185182b08056f3ee7c54ce14fcc689445a2433f8453030df6baee5ca",
+  "sources": {
+    "README.md": {
+      "sha256": "a2d4beca185182b08056f3ee7c54ce14fcc689445a2433f8453030df6baee5ca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nby\n  classical\n  let hasRep (m j : ℕ) : Prop :=\n    2 ≤ j ∧\n      ∃ a : Fin j → ℕ,\n        StrictMono a ∧\n        (∀ i : Fin j, 1 ≤ a i) ∧\n        (∀ i : Fin j, i.val + 1 = j → a i = m) ∧\n        (∃ y : ℕ, (Finset.univ.prod (fun i : Fin j => (a i).factorial)) = y ^ 2)\n  let needsExactly (k m : ℕ) : Prop :=\n    2 ≤ m ∧ hasRep m k ∧\n      ∀ j : ℕ, 2 ≤ j → j < k → ¬ hasRep m j\n  let count (k n : ℕ) : ℕ :=\n    ((Finset.Icc 1 n).filter (needsExactly k)).card\n  exact ∃ L : ℝ,\n    Filter.Tendsto (fun n : ℕ => (count 5 n : ℝ) / (n : ℝ))\n      Filter.atTop (nhds L)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "d78a7b3a309c519ecbba154718f938d584bcdb566640efd69bc4b68314b3df00"
+  },
+  "target_id": "proposition"
+}
