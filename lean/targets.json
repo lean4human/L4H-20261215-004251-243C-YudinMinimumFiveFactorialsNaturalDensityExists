@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "d78a7b3a309c519ecbba154718f938d584bcdb566640efd69bc4b68314b3df00",
       "source": {
-        "revision": "fa9f8625caa24f2abada8cac4f8f7eca6d5fb4e1",
+        "revision": "a93d66fda6ecea47bcd8c01bbe44314339765923",
         "path": "README.md",
-        "sha256": "03f4476a8acd121a6c00e27e1b164dd400d017680d2393814e183e2faa30a458",
+        "sha256": "a2d4beca185182b08056f3ee7c54ce14fcc689445a2433f8453030df6baee5ca",
         "authors": [
           "Fedir Yudin"
         ],
