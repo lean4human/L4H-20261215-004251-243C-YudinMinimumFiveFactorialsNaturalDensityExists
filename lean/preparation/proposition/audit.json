@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "j=0 或 j=1 都被 2≤j 排除，所以末项条件不能在空序列上产生伪表示。",
+      "clause": "representation-length",
+      "conclusion": "hasRep 的长度条件与原文第 1 节允许参与最小化的项数范围逐项一致。",
+      "definitions": "Fin j 的 j 个元素对应原文编号一至 j 的阶乘自变量。Lean 从零开始编号。",
+      "dependencies": "对应 Yudin v1 第 1 节 S1.p1 的定义和 Lean 的 Fin j，无需引用计数定理。",
+      "hypotheses": "项数 j 是自然数并须满足 j≥2，中英稿中的长度按整数项数解释。",
+      "nonvacuity": "例如 m=4 的 3!·4!=12² 是二项表示，说明允许的最短长度确实可达。",
+      "quantifiers": "对每个给定端点和项数定义合法表示，存在量词选取一整个含 j 个坐标的序列。",
+      "scope_and_credit": "Yudin 用同一表示长度定义所有端点类。本候选最终把最少长度固定为五。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自变量为零或有重复时表示失败。自变量为一满足正性，但仍须满足其余表示条件。",
+      "clause": "positive-and-distinct-arguments",
+      "conclusion": "在 j≥2 下恰有一个 i 满足 i.val+1=j，其对应值等于 m。递增性使 m 成为最大自变量。",
+      "definitions": "StrictMono 在 Fin j 的线序上给出严格递增与两两互异。末坐标的零基值是 j−1。",
+      "dependencies": "该对应只用原刊 S1.p1、Fin j 的索引及线序和 StrictMono 的通常含义。",
+      "hypotheses": "目标把自然数坐标限制为至少一，正好对应原文的正整数自变量，下端允许一。",
+      "nonvacuity": "给定原文的递增整数列可逐项转成从零编号的 Fin j 函数，反向按索引读出同一列。",
+      "quantifiers": "序列由存在量词选取，正性及末坐标条件对每个 i∈Fin j 检验，严格单调覆盖所有有序坐标对。",
+      "scope_and_credit": "冻结目标保存 Yudin 对正性、互异和最大自变量的全部限制，未增加平方自由或奇偶条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数零可作为量词候选，但每个阶乘为正，因而等式自动排除零平方根。",
+      "clause": "factorial-square",
+      "conclusion": "两种平方根取值域给出同一个表示谓词，因为在整数中平方仅取决于绝对值。",
+      "definitions": "Finset.univ 恰枚举 Fin j 的每个索引一次，故乘积逐项对应原文的一至 j 个阶乘。",
+      "dependencies": "该核对依赖原刊 S1.p1 对整数平方的定义，以及阶乘正性和平方的基本性质。",
+      "hypotheses": "原刊允许整数平方根。取其绝对值得自然数平方根，自然数平方根也可嵌入整数。",
+      "nonvacuity": "二项序列 3、4 的阶乘积是 144，自然数见证 12 对应平方根 12 或 −12。",
+      "quantifiers": "对已选的整个 j 项序列存在一个平方根 y，等式右边是这个 y 在自然数中的平方。",
+      "scope_and_credit": "原论文的平方条件完整保留。目标对阶乘自变量的平方自由性没有额外要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若五项表示与任一合法较短表示并存，或任何表示均不存在，该端点都不会被计数。",
+      "clause": "minimum-five",
+      "conclusion": "同时满足五项可表示与三个较短项数均不可表示，才计入最少项数等于五的类。",
+      "definitions": "needsExactly k m 编码有限最小长度 F(m)=k，原文的无穷约定由 hasRep m k 为假体现。",
+      "dependencies": "原刊 S1.p1 和问题 8.1 固定了最小项数。定理 1.2 只用于说明非空与下界。",
+      "hypotheses": "m 至少为二，合法项数至少为二。k=5 时逐一排除长度二、三、四。",
+      "nonvacuity": "定理 1.2 对奇、偶平方自由端点都给出正数量的 F(n)=5 实例，说明该类非空。",
+      "quantifiers": "先要求存在长度 k 的表示，再用全称量词排除所有满足 2≤j<k 的表示，目标最后取 k=5。",
+      "scope_and_credit": "本条对应 Yudin 的五项最少表示类。存在不超过五项表示只定义更宽的成员条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时筛选排除端点一。若端点 n 本身合格，n 位于闭区间中并纳入计数。",
+      "clause": "inclusive-prefix",
+      "conclusion": "count k n 等于 D_k(n)，于 k=5 时逐个对应原刊的最少五项正整数端点。",
+      "definitions": "Finset.Icc 1 n 枚举闭区间中的自然数，filter 后的 card 每个合格端点只记一次。",
+      "dependencies": "对应原刊 S1.p1 的集合交与基数，使用 Lean 的有限整数区间、筛选和基数。",
+      "hypotheses": "原文是在实截点 X 对整数端点计数，取 n=⌊X⌋ 后同一闭区间内的整数恰是 1 到 n。",
+      "nonvacuity": "端点存在多种五项表示时仍只保留一个自然数元素，正符合原文基数计数。",
+      "quantifiers": "对每个自然数截点 n 计算一个前缀基数，筛选谓词逐一应用到所有前缀端点。",
+      "scope_and_credit": "定义计数范围覆盖所有合格端点。定理 1.2 的半区间平方自由子类只提供下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 的自然数序列可含 n=0，实数除法在那里有总定义。任意有限初值不影响 atTop 极限。",
+      "clause": "density-denominator",
+      "conclusion": "两比率之差是 D₅(n)(X−n)/(nX)，介于零与 1/X 之间，两种归一化因而有相同的极限。",
+      "definitions": "原文分母是实截点 X。整数截点分母是整个前缀 1 至 n 的大小 n，经实数强制转换后再相除。",
+      "dependencies": "下整关系和前缀计数上界来自 S1.p1 的定义，不需要 Yudin 的渐近增长估计。",
+      "hypotheses": "对 X≥1 取 n=⌊X⌋≥1，有 D₅(X)=D₅(n) 且 0≤D₅(n)≤n。",
+      "nonvacuity": "筛选条件影响分子，分母仍计整个正整数前缀，所以得到在所有正整数中的比例。",
+      "quantifiers": "极限内的函数对每个自然数截点取值。取实数截点时，按其下整截点读取同一分子。",
+      "scope_and_credit": "此处核对 Yudin 问题 8.1 的自然密度归一化，奇、偶和平方自由子类的分母另有口径。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "极限值没有预先指定。若存在，前缀上界给出 L≤1，定理 1.2 的正下界还推出 L>0。",
+      "clause": "real-limit-existence",
+      "conclusion": "目标的真回答五项密度存在。目标的否定表明每个实候选值都在某个正容差上出现任意远的偏离。",
+      "definitions": "自然数域上的 atTop 表示完整的整数截点趋于无穷，nhds L 是实数 L 的邻域滤子。",
+      "dependencies": "实极限使用 Mathlib 的滤子及实数拓扑定义。双向等价另用自然数与实数截点之间的基本估计。",
+      "hypotheses": "整数截点限制与实数截点延拓按下整估计双向等价，正向和否定方向都可转移。",
+      "nonvacuity": "原刊提供了正下极限和有界性，仍留下整个序列是否趋于单一极限的可判定问题。",
+      "quantifiers": "外层存在量词选取一个有限实数 L，Tendsto 对每个邻域要求从某个截点起始终落入。",
+      "scope_and_credit": "源于 Yudin 问题 8.1 第一句明确列出的 k=5 分问。该题第二句另问极限值的表达式。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0455432572221a4e70bd5630926bd0e24f7238b80e2fb41dc1a7b5d94c455728",
+  "repository": "lean4human/L4H-20261215-004251-243C-YudinMinimumFiveFactorialsNaturalDensityExists",
+  "reviewer_operation": "site-review-kCP-00tXWQtq6gML5ddpQiqXjbbtII4d4KtIj4wyRrA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "问题 8.1 第一问逐个询问 k=4、5、6 的极限，所选 k=5 可独立用一个存在命题完整表达。原文对合法表示的资格、最小项数及闭区间计数都在冻结稿和 Lean 目标中有对应。对 X≥1 取 n=⌊X⌋，则 D₅(X)=D₅(n)，而 0≤D₅(n)/n−D₅(X)/X<1/X。故任一侧存在极限就推出另一侧收敛到同一实数，两侧的否定亦等价。推论 1.3 的线性增长阶仅界定比例的上下界，第 1 节末段明确记载密度极限在该版开放。",
+  "source_digest": "a2d4beca185182b08056f3ee7c54ce14fcc689445a2433f8453030df6baee5ca",
+  "target_id": "proposition"
+}

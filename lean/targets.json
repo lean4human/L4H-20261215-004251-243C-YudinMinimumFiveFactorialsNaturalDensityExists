@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d78a7b3a309c519ecbba154718f938d584bcdb566640efd69bc4b68314b3df00",
-      "source": {
-        "revision": "a93d66fda6ecea47bcd8c01bbe44314339765923",
-        "path": "README.md",
-        "sha256": "a2d4beca185182b08056f3ee7c54ce14fcc689445a2433f8453030df6baee5ca",
-        "authors": [
-          "Fedir Yudin"
-        ],
-        "locator": "Question 8.1, first sentence, the case of five factors.",
-        "prior_credit": "Yudin’s Theorem 1.2 proves positive lower bounds for squarefree endpoints requiring exactly five factorials, separately for even and odd endpoints."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a real number $L$ such that $\\lim_{X\\to+\\infty} D_{5}(X)/X=L$?",
@@ -35,7 +23,43 @@
           "title": "尤金关于恰需五个阶乘的端点是否有自然密度的问题",
           "value": "极限存在意味着恰需五个阶乘的全部端点所占比例收敛。已知定理分别从奇端点和偶端点给出了正的下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "长度小于二及端点一被排除。闭区间计入合格的截点本身。零截点是 atTop 可以忽略的有限初值。",
+        "correspondence": {
+          "conclusion": "存在实数 L，使所有自然数截点的最少五项端点计数除以截点趋于 L。",
+          "correspondence": "对实截点 X 取 n=⌊X⌋，前缀计数相同，且两种比例之差小于 1/X。反向沿正整数截点限制实变量极限。",
+          "definitions": "§1 首段规定长度至少二、正整数自变量严格递增、末项为端点、阶乘乘积为平方，以及最短长度类与闭区间前缀计数。",
+          "hypotheses": "端点是至少为二的整数。每个表示取两两互异的正整数自变量并以端点结尾。平方根改取自然数等价。",
+          "reviewer": "site-review-kCP-00tXWQtq6gML5ddpQiqXjbbtII4d4KtIj4wyRrA",
+          "scope": "五项存在性是原句明确列出的分问。其余两项及第二句所问的极限值表达式均有各自的范围。",
+          "source_statement": "Fedir Yudin，arXiv:2610.01899v1，§8 Question 8.1 第一问的 k=5 分项，HTML #S8.Thmtheorem1.p1.1。"
+        },
+        "dependencies": "静态语义对照使用原版 §1 定义与 §8 问题 8.1、Mathlib 的标准有限集和滤子语义，以及实截点与整数截点的下整估计。",
+        "domains": "Lean 用自然数表达正整数序列及端点，正性由显式不等式保证。计数以自然数作截点，比率与极限在实数域。",
+        "evidence": {
+          "audit_sha256": "5597c19d1a516a3bf1bdbb87ca197982b0db9c8db7a2cb8abb1a6041d3d92112",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0455432572221a4e70bd5630926bd0e24f7238b80e2fb41dc1a7b5d94c455728"
+        },
+        "nonvacuity": "定理 1.2 证明五项类中奇、偶平方自由端点各有正线性下界。线性上下界仍允许多个聚点。",
+        "preparer": "site-publication-a93d66fda6ecea47bcd8c01bbe44314339765923",
+        "reviewer": "site-review-kCP-00tXWQtq6gML5ddpQiqXjbbtII4d4KtIj4wyRrA",
+        "source_sha256": "a2d4beca185182b08056f3ee7c54ce14fcc689445a2433f8453030df6baee5ca",
+        "target_digest": "d78a7b3a309c519ecbba154718f938d584bcdb566640efd69bc4b68314b3df00"
+      },
+      "source": {
+        "authors": [
+          "Fedir Yudin"
+        ],
+        "locator": "Question 8.1, first sentence, the case of five factors.",
+        "path": "README.md",
+        "prior_credit": "Yudin’s Theorem 1.2 proves positive lower bounds for squarefree endpoints requiring exactly five factorials, separately for even and odd endpoints.",
+        "revision": "a93d66fda6ecea47bcd8c01bbe44314339765923",
+        "sha256": "a2d4beca185182b08056f3ee7c54ce14fcc689445a2433f8453030df6baee5ca"
+      },
+      "state": "ready",
+      "target_digest": "d78a7b3a309c519ecbba154718f938d584bcdb566640efd69bc4b68314b3df00"
     }
   }
 }
