@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-004251-243C-YudinMinimumFiveFactorialsNaturalDensityExists",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d78a7b3a309c519ecbba154718f938d584bcdb566640efd69bc4b68314b3df00",
+      "source": {
+        "revision": "fa9f8625caa24f2abada8cac4f8f7eca6d5fb4e1",
+        "path": "README.md",
+        "sha256": "03f4476a8acd121a6c00e27e1b164dd400d017680d2393814e183e2faa30a458",
+        "authors": [
+          "Fedir Yudin"
+        ],
+        "locator": "Question 8.1, first sentence, the case of five factors.",
+        "prior_credit": "Yudin’s Theorem 1.2 proves positive lower bounds for squarefree endpoints requiring exactly five factorials, separately for even and odd endpoints."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a real number $L$ such that $\\lim_{X\\to+\\infty} D_{5}(X)/X=L$?",
+          "title": "Yudin’s question on the existence of a natural density for endpoints requiring exactly five factorials",
+          "value": "An existence theorem would establish a limiting proportion for all endpoints requiring exactly five factorials. The two known positive lower bounds for even and odd endpoints give information about how often they occur."
+        },
+        "zh": {
+          "statement": "是否存在实数 $L$，使得 $\\lim_{X\\to+\\infty} D_{5}(X)/X=L$？",
+          "title": "尤金关于恰需五个阶乘的端点是否有自然密度的问题",
+          "value": "极限存在意味着恰需五个阶乘的全部端点所占比例收敛。已知定理分别从奇端点和偶端点给出了正的下界。"
+        }
+      }
+    }
+  }
 }
